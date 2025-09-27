@@ -20,3 +20,8 @@ Dans notre cas, l’hétérophilie ne signifie pas ***les voisins ont des labels
 Donc les groupes ne seront pas basés sur les labels voisins (puisque tout le motif a le même label global), mais sur des catégories transactionnelles dérivées des features d’arêtes et de nœuds enrichis et des position transactionnelles.
 
 ### 4. Pourquoi GAGA fonctionne bien?
+* Si on fait une moyenne globale sur toutes les transactions d’un compte, deux virements suspects (ex. gros montants offshore) peuvent être “noyés” par 50 petites transactions de salaire.
+
+* En séparant les signaux transactionnels par catégorie, on évite cette dilution.
+
+* Le Transformer, ensuite, apprend automatiquement que dans les motifs de blanchiment, les canaux gros montants + cross-border par ex sont beaucoup plus discriminants que le reste.
