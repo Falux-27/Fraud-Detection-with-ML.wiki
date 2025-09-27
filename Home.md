@@ -4,10 +4,10 @@ Bienvenue sur la documentation du projet **Fraude/AML**.
 Ce projet vise à résoudre les défis posés par la détection des schémas de fraude et de blanchiment d'argent   
 complexes dans les réseaux de transactions bancaires
 # Contenu
-* [Contexte Général et Problématique](#1-contexte-général-et-problématique)
-* [Limites des Modèles Existant](#2-Limites-des-Modèles-Existant)
-* [Objectif: L'Architecture GAGA
-](#3-Objectif--larchitecture-gaga)
+* **[Contexte Général et Problématique](#1-contexte-général-et-problématique)**
+* **[Limites des Modèles Existant](#2-Limites-des-Modèles-Existant)**
+* **[Objectif: L'Architecture GAGA
+](#3-Objectif--larchitecture-gaga)**
 * **[[Intro GAGA | GAGA summary ]]**
 * **[[Fonctionnment de GAGA | Processus GAGA ]]**
 * **[[Features Engineering | Pré‐traitement des données]]**
