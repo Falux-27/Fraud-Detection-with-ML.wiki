@@ -6,7 +6,7 @@ $$hv,g​(k)=1∣Vv,g​(k)∣α ​u∈Vv,g​(k)∑​φ(xu​,eu,v​)$$
 
 $$𝑉𝑣,𝑔(𝑘)$$ : ensemble des voisins de 𝑣 à distance 𝑘 appartenant au groupe 𝑔  
 φ(⋅) : projection (MLP/linéaire) des features du nœud et de l’arête   
-α∈[0.5,1] : facteur de normalisation (évite qu’un groupe avec beaucoup de voisins domine).  
+α∈[..] : facteur de normalisation (évite qu’un groupe avec beaucoup de voisins domine).  
 Ainsi, au lieu d’un seul vecteur par nœud, on génère une séquence structurée :   
 $$Hv​=[hv​∣∣hv,g1​(1)​,…,hv,gP​(1)​∣∣hv,g1​(2)​,…]$$   
 C’est cette séquence que le Transformer va traiter.
@@ -40,4 +40,32 @@ On ne peut pas se limiter aux transactions directes. On regarde aussi les transa
 
 > Hop 3 : intégration finale
 
-Intuition AML : c’est comme si Agent-X suivait l’argent sur plusieurs comptes pour voir le schéma complet.
+Formellement le but est de construire une représentation complète d’un nœud en regardant toutes ses voisins (ou transactions) proches et lointains dans le motif, séparés par **groupes** $$g$$ et **hops** $$k$$  (saut).  
+* Formule: $$Hv​(k)=[hv,g1​​(k), hv,g2​​(k), ...,hv,gP​​(k)]$$  
+> $$hv,g1​​(k)$$: Agrégation des nœuds du groupe 1 à $$k$$ hop (du même niveau de saut)
+
+
+**Intuition AML** : c’est comme si Agent-X suivait l’argent sur plusieurs comptes pour voir le schéma complet.
+
+#### C. Encodages apprenables
+Pour que le modèle comprenne quoi représente chaque transaction, on ajoute des **étiquettes intelligentes:**
+> Hop ($$Xh$$): encodage du hop (distance transactionnelle).   
+
+> Type ($$Xr$$): encodage du type de relation (carte, virement, crypto).   
+
+> Groupe ($$Xg$$): encodage du groupe .
+
+* Ces informations sont cruciales , sans elles la séquence serait ambigüe.Ceci orrespond à un système de coordonnées latentes dans lequel le ***Transformer*** peut apprendre les dépendances conditionnelles.
+
+Formule entrée Transformer :
+
+$$𝑋𝑖𝑛=𝑋𝑠+𝑋ℎ+𝑋𝑟+𝑋𝑔$$  
+
+#### D. Transformer – attention adaptative
+
+Le Transformer regarde toutes les transactions et apprend quelles sont les plus importantes.
+
+*Exemple :* il peut décider que, dans un motif, le gros virement ***cross-border*** à **hop 2** est beaucoup plus important qu’un petit virement local.
+
+**Intuition AML :** Ici Agent-X met plus d’attention sur les transactions suspectes porteur d'informations et ignore le bruit.
+	​
