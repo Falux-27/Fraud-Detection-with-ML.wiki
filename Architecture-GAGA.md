@@ -1,1 +1,2 @@
-fff
+# GAGA (Group-AGgregation-enhanced-TrAnsformer)
+L'architecture **GAGA** a été proposée dans un article de recherche intitulé **Label Information Enhanced Fraud Detection against Low Homophily in Graphs** [paper](https://arxiv.org/abs/2302.10407)
