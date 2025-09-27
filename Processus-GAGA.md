@@ -42,8 +42,9 @@ On ne peut pas se limiter aux transactions directes. On regarde aussi les transa
 
 Formellement le but est de construire une représentation complète d’un nœud en regardant toutes ses voisins (ou transactions) proches et lointains dans le motif, séparés par **groupes** $$g$$ et **hops** $$k$$  (saut).  
 * Formule: $$Hv​(k)=[hv,g1​​(k), hv,g2​​(k), ...,hv,gP​​(k)]$$  
-> $$hv,g1​​(k)$$: Agrégation des nœuds du groupe 1 à $$k$$ hop (du même niveau de saut)
+> $$hv,g1​​(k)$$: Agrégation des nœuds du groupe 1 à $$k$$ hop (du même niveau de saut)   
 
+Tous ces vecteurs $$hv,gx(k)$$ rassemblés dans la séquence $$Hv​(k)$$ sont envoyés au nœud virtuel le réceptacle qui sera l'entrée de la prochaine étape.
 
 **Intuition AML** : c’est comme si Agent-X suivait l’argent sur plusieurs comptes pour voir le schéma complet.
 
