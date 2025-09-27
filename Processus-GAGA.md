@@ -9,7 +9,9 @@ $$𝑉𝑣,𝑔(𝑘)$$ : ensemble des voisins de 𝑣 à distance 𝑘 apparten
 α∈[..] : facteur de normalisation (évite qu’un groupe avec beaucoup de voisins domine).  
 Ainsi, au lieu d’un seul vecteur par nœud, on génère une séquence structurée :   
 $$Hv​=[hv​∣∣hv,g1​(1)​,…,hv,gP​(1)​∣∣hv,g1​(2)​,…]$$   
-C’est cette séquence que le Transformer va traiter.
+C’est cette séquence que le Transformer va traiter.  
+
+([Lien vers le paper](https://arxiv.org/abs/2302.10407)).
 
 ## Adaption de GAGA:
 Comme on l'a mentionné au tout début du summary, notre approche ne se base pas sur les labels des transactions ou nœuds(isolé) car on traite des motif qui ont un label global. Mais cependant on définit des groupes transactionnels (par features des arêtes : montant, pays, fréquence, etc.).
