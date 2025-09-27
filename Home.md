@@ -8,7 +8,7 @@ complexes dans les réseaux de transactions bancaires
 * [Limites des Modèles Existant](#2-Limites-des-Modèles-Existant)
 * [Objectif: L'Architecture GAGA
 ](#3-Objectif--larchitecture-gaga)
-* **[[Features Engineering | I. Pré-traitement  des données ]]**
+* **[[Features Engineering | Pré‐traitement des données]]**
  
 ## 1. Contexte Général et Problématique🚩
 La détection d'activités illicites (fraude et blanchiment d'argent) est rendue difficile par la nature   
