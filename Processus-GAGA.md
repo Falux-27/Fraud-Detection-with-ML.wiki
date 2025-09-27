@@ -69,3 +69,15 @@ Le Transformer regarde toutes les transactions et apprend quelles sont les plus 
 
 **Intuition AML :** Ici Agent-X met plus d’attention sur les transactions suspectes porteur d'informations et ignore le bruit.
 	​
+* Mécanique:
+ $$Attention(Q,K,V)=softmax(d
+​QK⊤​)V$$
+
+#### E. Readout (nœud → graphe)
+Dans le cadre du blanchiment, la cible est rarement un nœud isolé → c’est un sous-graphe ou motif.
+
+* Deux options :
+
+> Target-aware : garder la représentation centrée sur la transaction cible.
+
+> Pooling global : agrégation (attention/somme) sur l’ensemble du motif
