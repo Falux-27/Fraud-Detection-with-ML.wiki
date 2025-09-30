@@ -51,7 +51,7 @@ Tous ces vecteurs $$hv,gx(k)$$ rassemblés dans la séquence $$Hv​(k)$$ sont e
 **Intuition AML** : c’est comme si Agent-X suivait l’argent sur plusieurs comptes pour voir le schéma complet.
 
 #### C. Encodages apprenables
-Pour que le modèle comprenne quoi représente chaque transaction, on ajoute des **étiquettes intelligentes:**
+Pour que le modèle comprenne quoi représente chaque transaction, on ajoute des **étiquettes intelligentes ex:**
 > Hop ($$Xh$$): encodage du hop (distance transactionnelle).   
 
 > Type ($$Xr$$): encodage du type de relation (carte, virement, crypto).   
