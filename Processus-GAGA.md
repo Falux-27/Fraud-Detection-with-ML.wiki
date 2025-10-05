@@ -75,6 +75,7 @@ Ces encodages donnent au Transformer un contexte riche pour chaque nœud avant l
 
 ##### 2. Bloc Transformer et attention adaptative:
 L’attention entre nœuds est calculée via :
+
 ![formule](https://miro.medium.com/v2/resize:fit:640/format:webp/1*eS5YOO7oXHqscm4zIwEvlA.png)
 
 au quelle on a introduit un biais $$B𝑖j$$ d’attention qui peut intégrer les techniques inspirées des LLM:
