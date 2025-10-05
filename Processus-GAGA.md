@@ -60,3 +60,65 @@ Notre adaptation du Transformer est conçu pour apprendre des patterns complexes
 Chaque nœud 𝑖 reçoit un embedding initial ℎ***0***𝑖 enrichi :
 
 ℎ***0***𝑖 = ***f*** (feature 𝑖, encodage_positionnel 𝑖, encodage_structurel  𝑖,encodage_contextuel 𝑖, encodage_de_groupe 𝑖)
+
+* **Features transactionnelles** : montant, timestamp, pays, type de transaction…
+
+* **Encodage positionnel** : hop relatif au nœud de référence (inspiré des embeddings positionnels classiques et learnable).
+
+* **Encodage structurel** : degré, centralité, densité, cycle interne du groupe.
+
+* **Encodage contextuel** : type de compte, risque métier, variation géographique, motifs connus.
+
+* **Encodage de groupe** : catégorisation métier selon les règles AML (flux entrant, anomalie temporelle…).
+
+Ces encodages donnent au Transformer un contexte riche pour chaque nœud avant l’attention.
+
+##### 2. Bloc Transformer et attention adaptative:
+L’attention entre nœuds est calculée via :
+![formule](https://miro.medium.com/v2/resize:fit:640/format:webp/1*eS5YOO7oXHqscm4zIwEvlA.png)
+
+au quelle on a introduit un biais $$B𝑖j$$ d’attention qui peut intégrer les techniques inspirées des LLM:
+
+ * **Rotary Positional Embedding (RoPE):**
+
+      - Chaque vecteur **Query/Key** est rotatif en fonction de la position (hop).Cela encode la relation relative et la direction des flux entre hops, utile pour détecter les cycles ou schémas de propagation :
+
+         **Q**$j$ , **K**$j$ = **RoPE**( ***Q𝑖*** , ***K***$j$ , **hop𝑖** , **hop**$j$)
+  * **Biais relatif / Relative Position Bias (inspiré de T5)**
+      - le model apprend un vecteur de biais $Brel​$ ($i$ , $j$) selon les differences de hop. Cela lui permet de favoriser ou pénaliser l’attention entre nœuds proches ou éloignés dans le motif:
+
+           $Bij$ = $Brel​$( **hop𝑖** , **hop**$j$ )
+
+* **ALiBi (Attention with Linear Bias)**
+
+    - Un biais linéaire sur l’attention selon la distance inter-hop:
+
+       $Bij$ = $−α$ ⋅ |**hop𝑖** − **hop**$j$|
+
+Après application de l’attention, chaque nœud obtient un embedding enrichi.
+
+##### 3. Virtual Node – agrégation globale
+Pour résumer le motif entier, on introduit un nœud virtuel 𝑣:
+
+$v′$ = $Aggregate$ $({hi′​}i=1..N​)$
+$v′$ contiendra l’information globale du sous-graphe, y compris les patterns de flux et les dépendances multi-hop.
+
+##### 4. Rétropropagation contextuelle
+Le vecteur global 𝑣′ st redistribué aux nœuds pour enrichir leurs embeddings : 
+
+  $hi′′​$ = $hi′​+g(v′)$
+
+* $g$ peut être un MLP ou une projection linéaire.
+
+Chaque nœud reçoit ainsi la conscience globale du motif, tout en conservant ses informations locales.
+
+##### 5. Classification
+Pour le résultat de sortie une classification multi-tâche, détectant à la fois les transactions suspectes et les patterns globaux:
+
+* **Score par nœud (transaction)**:
+
+   $score$ $i$ = $σ(Whi′′+b)$
+
+* **Score par motif (sous-graphe complet)**:
+
+   $score$ $motif​$ = $σ(W′ ⋅ mean({hi′′})+b′)$
