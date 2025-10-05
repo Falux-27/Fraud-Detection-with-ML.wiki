@@ -101,13 +101,13 @@ Après application de l’attention, chaque nœud obtient un embedding enrichi.
 ##### 3. Virtual Node – agrégation globale
 Pour résumer le motif entier, on introduit un nœud virtuel 𝑣:
 
-$v′$ = $Aggregate$ $({hi′​}i=1..N​)$
+* $v′$ = $Aggregate$ $({hi′​}i=1..N​)$
 $v′$ contiendra l’information globale du sous-graphe, y compris les patterns de flux et les dépendances multi-hop.
 
 ##### 4. Rétropropagation contextuelle
 Le vecteur global 𝑣′ st redistribué aux nœuds pour enrichir leurs embeddings : 
 
-  $hi′′​$ = $hi′​+g(v′)$
+* $hi′′​$ = $hi′​+g(v′)$
 
 * $g$ peut être un MLP ou une projection linéaire.
 
