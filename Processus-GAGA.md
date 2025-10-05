@@ -50,37 +50,13 @@ Tous ces vecteurs $$hv,gx(k)$$ rassemblés dans la séquence $$Hv​(k)$$ sont e
 
 **Intuition AML** : c’est comme si Agent-X suivait l’argent sur plusieurs comptes pour voir le schéma complet.
 
-#### C. Encodages apprenables
-Pour que le modèle comprenne quoi représente chaque transaction, on ajoute des **étiquettes intelligentes ex:**
-> Hop ($$Xh$$): encodage du hop (distance transactionnelle).   
-
-> Type ($$Xr$$): encodage du type de relation (carte, virement, crypto).   
-
-> Groupe ($$Xg$$): encodage du groupe .
-
-* Ces informations sont cruciales , sans elles la séquence serait ambigüe.Ceci orrespond à un système de coordonnées latentes dans lequel le ***Transformer*** peut apprendre les dépendances conditionnelles.
-
-Formule entrée Transformer :
-
-$$𝑋𝑖𝑛=𝑋𝑠+𝑋ℎ+𝑋𝑟+𝑋𝑔$$  
-
-#### D. Transformer – attention adaptative
-
-Le Transformer regarde toutes les transactions et apprend quelles sont les plus importantes.
-
+#### C. Transformer – attention adaptative
+Notre adaptation du Transformer est conçu pour apprendre des patterns complexes de fraude dans des graphes transactionnels. Son architecture combine l’attention classique avec des encodages hiérarchiques et contextuels, inspirés des LLM, et l’agrégation via un nœud virtuel pour capturer l’information globale du motif.
 *Exemple :* il peut décider que, dans un motif, le gros virement ***cross-border*** à **hop 2** est beaucoup plus important qu’un petit virement local.
 
 **Intuition AML :** Ici Agent-X met plus d’attention sur les transactions suspectes porteur d'informations et ignore le bruit.
-	​
-* Mécanique:
- $$Attention(Q,K,V)=softmax(d
-​QK⊤​)V$$
 
-#### E. Readout (nœud → graphe)
-Dans le cadre du blanchiment, la cible est rarement un nœud isolé → c’est un sous-graphe ou motif.
+ ##### 1. Prétraitement et Learnable encoding
+Chaque nœud 𝑖 reçoit un embedding initial ℎ***0***𝑖 enrichi :
 
-* Deux options :
-
-> Target-aware : garder la représentation centrée sur la transaction cible.
-
-> Pooling global : agrégation (attention/somme) sur l’ensemble du motif
+ℎ***0***𝑖 = ***f*** (feature 𝑖, encodage_positionnel 𝑖, encodage_structurel  𝑖,encodage_contextuel 𝑖, encodage_de_groupe 𝑖)
